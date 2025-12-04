@@ -28,6 +28,10 @@
 }
 
 /* Global styles */
+*, *::before, *::after {
+  box-sizing: border-box; /* Ensures padding and border are included in the element's total width and height */
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -71,6 +75,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 40px 0 100px; /* Adjusted total padding to give more breathing room */
+  overflow: visible !important; /* Ensure content is not clipped */
 }
 .hero-layout {
   max-width: 1200px;
@@ -81,6 +86,7 @@ body {
   flex-direction: column;
   gap: 0;
   align-items: center;
+  overflow: visible !important; /* Ensure content is not clipped */
 }
 @media (max-width: 960px) {
   .hero-layout {
@@ -90,6 +96,28 @@ body {
       margin-bottom: 40px; /* Smaller gap on mobile */
   }
 }
+@media (max-width: 480px) {
+    .page-wrapper {
+        padding: 30px 0 80px; /* Reduced bottom padding for smaller screens */
+    }
+    .site-title {
+        white-space: normal; /* Allow title to wrap on very small screens */
+        padding: 0 10px; /* Add some horizontal padding to prevent text sticking to edges */
+        line-height: 1.1;
+        margin-bottom: 30px; /* Further reduce space below title */
+    }
+    .hero-layout {
+        padding: 0 15px; /* Slightly more aggressive padding on very small screens */
+    }
+}
+@media (max-width: 360px) {
+    .page-wrapper {
+        padding: 20px 0 60px; /* Even smaller padding on very narrow screens */
+    }
+    .hero-layout {
+        padding: 0 10px; /* Even tighter padding */
+    }
+}
 
 /* New wrapper for hero-left and hero-right */
 .hero-content-area {
@@ -98,12 +126,18 @@ body {
     gap: 64px; /* Increased gap between columns */
     align-items: center;
     justify-content: space-between;
+    overflow: visible !important; /* Ensure content is not clipped */
 }
 @media (max-width: 960px) {
   .hero-content-area {
     flex-direction: column;
     text-align: center;
     gap: 50px; /* Increased vertical gap between stacked hero-left and hero-right */
+  }
+}
+@media (max-width: 768px) {
+  .hero-layout {
+    padding: 0 1rem; /* Adjust padding for tablet/mobile */
   }
 }
 
@@ -168,6 +202,12 @@ body {
     border-color: rgba(var(--neon-green), 0.8);
     box-shadow: 0 0 25px rgba(var(--neon-green), 0.7);
 }
+@media (max-width: 480px) {
+    .hero-badge {
+        font-size: 13px; /* Slightly smaller font on mobile */
+        padding: 8px 16px;
+    }
+}
 
 /* Hero Title */
 .hero-title {
@@ -183,6 +223,13 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: clamp(2.2rem, 8vw, 2.8rem); /* Adjust clamp for smaller screens */
+        margin-top: 20px;
+    }
+}
+
 
 /* Hero Text */
 .hero-text {
@@ -198,6 +245,14 @@ body {
     margin-right: auto;
     max-width: 90%; /* Constrain on smaller screens */
   }
+}
+@media (max-width: 480px) {
+    .hero-text {
+        font-size: 0.95rem; /* Slightly smaller font for mobile */
+        margin-top: 15px;
+        max-width: 100%; /* Allow full width if needed, controlled by parent padding */
+        padding: 0 5px; /* Add internal padding */
+    }
 }
 
 /* Hero Buttons */
@@ -302,6 +357,29 @@ body {
     color: var(--text-light);
     text-shadow: none;
 }
+@media (max-width: 480px) {
+    .hero-buttons {
+        gap: 12px; /* Reduce gap between buttons */
+        justify-content: center; /* Center buttons when they wrap */
+    }
+    .btn {
+        padding: 12px 25px; /* Slightly smaller buttons on very small screens */
+        font-size: 0.95rem;
+        flex-grow: 1; /* Allow buttons to grow to fill space if wrapped */
+        max-width: 200px; /* Limit max width for flex-grow */
+    }
+}
+@media (max-width: 360px) {
+    .hero-buttons {
+        flex-direction: column; /* Stack buttons vertically on very small screens */
+        gap: 10px;
+    }
+    .btn {
+        width: 100%; /* Make buttons full width when stacked */
+        max-width: none;
+    }
+}
+
 
 /* Slider Card */
 .slider-card {
@@ -316,18 +394,18 @@ body {
     0 0 40px rgba(56, 189, 248, 0.45),
     0 0 80px rgba(79, 70, 229, 0.45);
   position: relative;
-  overflow: hidden;
+  /* overflow: hidden; Removed from here, kept on slider-viewport */
 }
 .slider-viewport {
   position: relative;
-  height: 260px;
+  padding-top: 65%; /* Creates an aspect ratio (height is 65% of width, for approx. 16:10 or 16:9 like feel) */
   border-radius: 18px;
-  overflow: hidden;
+  overflow: hidden; /* Essential for the image slider effect */
   background: #020617;
   border: 1px solid rgba(30, 64, 175, 0.7);
 }
 .slider-image {
-  position: absolute;
+  position: absolute; /* Essential for slider */
   inset: 0;
   width: 100%;
   height: 100%;
@@ -350,6 +428,45 @@ body {
 .slider-caption .highlight {
   color: #e0f2fe;
 }
+
+@media (max-width: 768px) { /* Tablet Portrait and smaller */
+    .slider-card { /* This is the "hero-image" equivalent */
+        width: 90%;
+        max-width: 350px; /* User's specified max-width */
+        margin: 0 auto; /* Center it */
+        margin-top: 1.5rem; /* Specific margin from user */
+        display: block;
+        /* position: static !important; -- Not applied to avoid breaking slider */
+    }
+}
+
+@media (max-width: 480px) { /* Mobile */
+    .slider-card {
+        padding: 15px 15px 20px;
+        border-radius: 20px;
+        /* width: 90%; max-width: 350px; margin: 0 auto; margin-top: 1.5rem; are inherited from 768px */
+    }
+    .slider-viewport {
+        padding-top: 70%; /* Adjust aspect ratio for slightly taller appearance on mobile */
+        border-radius: 15px;
+    }
+    .slider-caption {
+        font-size: 0.75rem; /* Smaller caption text */
+    }
+}
+@media (max-width: 360px) { /* Very small mobile */
+    .slider-card {
+        padding: 10px 10px 15px;
+        border-radius: 15px;
+        max-width: calc(100% - 20px); /* Adjust margin for very small screens, overrides 350px if needed */
+        margin: 0 auto;
+        margin-top: 1.5rem;
+    }
+    .slider-viewport {
+        padding-top: 75%; /* Make it slightly taller relative to width on very small screens */
+    }
+}
+
 
 /* Donate Modal & QR Modal - Shared Styles for Backdrop and Modal Box */
 .donate-modal-backdrop,
@@ -396,6 +513,27 @@ body {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
+@media (max-width: 480px) {
+    .donate-modal,
+    .qr-modal {
+        padding: 25px 18px 30px; /* Reduce padding slightly */
+        margin: 0 15px; /* Add some horizontal margin to prevent touching edges */
+        border-radius: 20px;
+    }
+    .donate-modal h2,
+    .qr-modal h2 {
+        font-size: 1.4rem; /* Slightly smaller heading */
+    }
+    .modal-text {
+        font-size: 0.95rem; /* Slightly smaller text */
+        margin-bottom: 20px;
+    }
+    .modal-small-text {
+        font-size: 0.8rem; /* Smaller note text */
+        margin-top: 15px;
+    }
+}
+
 
 /* Modal specific styles */
 .donate-modal h2,
@@ -510,6 +648,32 @@ body {
     margin-right: auto;
     width: fit-content; /* Ensure button doesn't stretch */
 }
+@media (max-width: 480px) {
+    .modal-qty-row {
+        gap: 10px; /* Reduce gap in quantity controls */
+        margin-bottom: 15px;
+    }
+    .modal-qty-row button,
+    .modal-qty-row input {
+        height: 40px; /* Slightly smaller controls */
+        width: 40px; /* For buttons */
+        font-size: 1.2rem;
+    }
+    .modal-qty-row input {
+        width: 70px; /* Adjust width for input */
+        font-size: 1rem;
+    }
+    .modal-amount {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+    .modal-close {
+        font-size: 1.3rem; /* Slightly smaller close icon */
+        top: 15px;
+        right: 15px;
+    }
+}
+
 
 /* QR Modal Specific */
 .qr-code-container {
@@ -529,6 +693,26 @@ body {
     height: auto;
     border-radius: 10px; /* Slight rounded corners for QR image */
 }
+@media (max-width: 480px) {
+    .qr-code-container {
+        padding: 15px; /* Reduce QR container padding */
+        border-radius: 15px;
+        margin: 15px auto;
+    }
+    #upi-qr-image {
+        max-width: 180px; /* Slightly smaller QR code image */
+    }
+}
+@media (max-width: 360px) {
+    .qr-code-container {
+        padding: 10px;
+        border-radius: 12px;
+    }
+    #upi-qr-image {
+        max-width: 150px; /* Further reduce QR size for very small screens */
+    }
+}
+
 
 /* Floating Contact Buttons */
 .floating-contact-buttons {
@@ -628,11 +812,22 @@ body {
 @media (max-width: 480px) {
     .floating-contact-buttons {
         gap: 20px; /* Adjusted gap on mobile */
-        bottom: 115px;
+        bottom: 115px; /* Slightly higher to avoid browser UI on some phones */
     }
     .fab-icon {
         width: 60px; /* Slightly smaller on mobile */
         height: 60px; /* Slightly smaller on mobile */
         font-size: 2rem; /* Adjust font size for smaller icons */
+    }
+}
+@media (max-width: 360px) {
+    .floating-contact-buttons {
+        gap: 15px; /* Further adjusted gap for very small phones */
+        bottom: 90px; /* More adjustment for very small screens and common browser bottom bars */
+    }
+    .fab-icon {
+        width: 55px; /* Even smaller on very small phones */
+        height: 55px;
+        font-size: 1.8rem;
     }
 }
