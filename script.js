@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   // UPI Constants
   const BLANKET_PRICE = 400;              // ₹ per blanket
-  const UPI_ID = "yourupiid@bank";        // todo: replace with real vpa
-  const UPI_NAME = "warm hearts ngo";     // todo: replace with actual name
+  const UPI_ID = "krishgoyal3101@okhdfcbank";        // todo: replace with real vpa
+  const UPI_NAME = "Kindera"     // todo: replace with actual name
 
   // UPI URL Helper Function
   function createUpiUrl(amount, note) {
